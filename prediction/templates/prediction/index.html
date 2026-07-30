@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color:#f4f6f9;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+            margin:0;
+        }
+
+        .container{
+            width:500px;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        label{
+            font-weight:bold;
+            display:block;
+            margin-top:15px;
+        }
+
+	input[type="number"],
+	input[type="text"],
+	select{
+
+            width:100%;
+            padding:10px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            margin-top:5px;
+            box-sizing:border-box;
+        }
+
+        .checkbox-group{
+            margin-top:10px;
+        }
+
+        .checkbox-group label{
+            font-weight:normal;
+            display:inline;
+            margin-left:5px;
+        }
+
+        button{
+
+            width:100%;
+            padding:12px;
+            margin-top:25px;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:16px;
+            background-color:#007bff;
+            color:white;
+        }
+
+        button:hover{
+            background-color:#0056b3;
+        }
+
+        .result{
+
+            margin-top:25px;
+            text-align:center;
+            font-size:22px;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Area (m<sup>2</sup>)</label>
+        <input type="number" name="area" min="20" max="2000" required>
+
+
+        <label>Number of Rooms</label>
+        <input type="number" name="room" min='0' max='10' required>
+
+	<label>Address</label>
+
+	<select name="address" required>
+
+	    {% for address in addresses %}
+ 	       <option value="{{ address }}">
+ 	           {{ address }}
+ 	       </option>
+	    {% endfor %}
+	
+	</select>
+
+
+        <div class="checkbox-group">
+
+            <input type="checkbox" name="parking">
+            <label>Parking</label>
+
+        </div>
+
+
+        <div class="checkbox-group">
+
+            <input type="checkbox" name="warehouse">
+            <label>Warehouse</label>
+
+        </div>
+
+
+        <div class="checkbox-group">
+
+            <input type="checkbox" name="elevator">
+            <label>Elevator</label>
+
+        </div>
+
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+    </form>
+
+	{% if prediction_usd %}
+
+	<div class="result">
+
+ 	   <p><strong>Price in USD:</strong> {{ prediction_usd }} USD</p>
+
+	    <p><strong>Price in Toman:</strong> {{ prediction_toman }} Toman</p>
+
+	</div>
+
+	{% endif %}
+    <hr>
+
+<p style="text-align:center; color:gray; margin-top:20px;">
+    Real Estate Price Prediction System<br>
+    Developed by Ali Gorji © 2026
+</p>
+
+</div>
+
+</body>
+</html>
